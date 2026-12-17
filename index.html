@@ -5,7 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#16a34a">
+  <meta name="theme-color" content="#F4F7F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1210" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = "auto";
+      try { t = localStorage.getItem("bodyv_theme") || "auto"; } catch (e) {}
+      if (t === "auto") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <title>BodyV Record - ระบบบันทึกและเปรียบเทียบค่าร่างกาย</title>
@@ -226,6 +239,67 @@
     .history-photos-count { font-size: 0.75rem; color: var(--primary); background: var(--primary-light); padding: 4px 8px; border-radius: var(--radius-full); }
     img.photo-loading { background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%); background-size: 200% 100%; animation: photoShimmer 1.2s infinite; }
     @keyframes photoShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    /* ===== ธีมใหม่: สว่าง (A) / มืด (B) ===== */
+    :root, [data-theme="light"] {
+      --primary: #1F7A45; --primary-hover: #155C33; --primary-light: #E3F1E7; --primary-glow: rgba(31, 122, 69, 0.22); --on-primary: #FFFFFF;
+      --success: #1F7A45; --success-light: #E3F1E7; --danger: #C2362B; --danger-light: #FCEBE9; --warning: #B4530F; --warning-light: #FDEBD8;
+      --bg-app: #F4F7F3; --bg-card: #FFFFFF; --bg-muted: #EEF2EF; --border: #DDE5DF; --text-main: #13201A; --text-muted: #56665C;
+      --input-bg: #FFFFFF; --header-bg: rgba(244, 247, 243, 0.92); --nav-bg: rgba(255, 255, 255, 0.96);
+      --radius-sm: 14px; --radius-md: 20px; --radius-lg: 28px;
+      --shadow-sm: 0 1px 2px rgba(19, 32, 26, 0.05); --shadow-md: 0 6px 18px rgba(19, 32, 26, 0.08); --shadow-lg: 0 14px 32px rgba(19, 32, 26, 0.14);
+      --hero-bg: #13201A; --hero-fg: #FFFFFF; --hero-muted: #B9C6BE; --hero-line: #8FD4A8; --hero-pill-bg: #2E7D4F; --hero-pill-fg: #FFFFFF;
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --primary: #B8F26B; --primary-hover: #A6E055; --primary-light: #24321F; --primary-glow: rgba(184, 242, 107, 0.2); --on-primary: #0D1210;
+      --success: #B8F26B; --success-light: #24321F; --danger: #FF8A7A; --danger-light: #3A1F1C; --warning: #F5B27A; --warning-light: #3A2A1C;
+      --bg-app: #0D1210; --bg-card: #18201C; --bg-muted: #222B27; --border: #2C3832; --text-main: #EEF3EF; --text-muted: #9FB0A6;
+      --input-bg: #141B18; --header-bg: rgba(13, 18, 16, 0.9); --nav-bg: rgba(20, 27, 24, 0.96);
+      --shadow-sm: none; --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35); --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.5);
+      --hero-bg: #B8F26B; --hero-fg: #0D1210; --hero-muted: #2E3B26; --hero-line: #0D1210; --hero-pill-bg: #0D1210; --hero-pill-fg: #B8F26B;
+      color-scheme: dark;
+    }
+    body { font-family: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background-color 0.2s; }
+    h1, h2, h3, h4, .modal-title, .brand-title, .card-title, .btn, .stat-card-after, .nav-item, .theme-switch button { font-family: Prompt, "Noto Sans Thai", sans-serif; }
+    h2 { letter-spacing: -0.2px; }
+    .app-header { background: var(--header-bg); border-bottom-color: transparent; }
+    .bottom-nav { background: var(--nav-bg); }
+    .user-badge { background: var(--bg-card); border-color: var(--border); }
+    .user-avatar { background: var(--primary); color: var(--on-primary); }
+    .form-control { background: var(--input-bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); min-height: 52px; font-size: 16px; }
+    textarea.form-control { min-height: 96px; }
+    .form-control:focus { box-shadow: 0 0 0 4px var(--primary-glow); }
+    .btn { border-radius: var(--radius-sm); min-height: 48px; }
+    .btn-sm { min-height: 40px; border-radius: 12px; padding: 8px 14px; }
+    .btn-primary { color: var(--on-primary); box-shadow: 0 8px 20px var(--primary-glow); }
+    .btn-secondary { background: var(--bg-muted); border-color: transparent; }
+    .btn-danger { border-color: transparent; }
+    .card { border: 1px solid transparent; box-shadow: var(--shadow-sm); border-radius: var(--radius-md); }
+    [data-theme="dark"] .card { border-color: var(--border); }
+    .badge-secondary { background: var(--bg-muted); color: var(--text-muted); }
+    .badge-warning { color: var(--warning); }
+    .stat-card { border-color: transparent; }
+    .view-tab { min-height: 40px; }
+    .view-tab.active { background: var(--bg-card); color: var(--text-main); }
+    [data-theme="dark"] .view-tab.active { background: var(--primary); color: var(--on-primary); }
+    .modal-overlay { background: rgba(0, 0, 0, 0.55); }
+    .modal-content { background: var(--bg-card); color: var(--text-main); }
+    .modal-close { color: var(--text-main); }
+    .history-item { background: var(--bg-card); border-color: transparent; box-shadow: var(--shadow-sm); }
+    [data-theme="dark"] .history-item { border-color: var(--border); }
+    .empty-state svg { color: var(--border); }
+    .toast { border-radius: 16px; }
+    .theme-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--bg-muted); padding: 4px; border-radius: 16px; margin-bottom: 16px; }
+    .theme-switch button { min-height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .theme-switch button.active { background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow-sm); }
+    [data-theme="dark"] .theme-switch button.active { background: var(--primary); color: var(--on-primary); }
+    .progress-hero { background: var(--hero-bg); color: var(--hero-fg); border-radius: 24px; padding: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .progress-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .progress-hero-label { font-size: 0.82rem; color: var(--hero-muted); }
+    .progress-hero-value { font-family: Prompt, "Noto Sans Thai", sans-serif; font-size: 2.4rem; font-weight: 700; line-height: 1.1; }
+    .progress-hero-value small { font-size: 1.05rem; font-weight: 500; }
+    .progress-hero-pill { background: var(--hero-pill-bg); color: var(--hero-pill-fg); font-family: Prompt, sans-serif; font-weight: 600; font-size: 0.9rem; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+    .progress-hero svg { width: 100%; height: 64px; display: block; }
   </style>
 </head>
 <body>
@@ -239,7 +313,7 @@
       <div style="margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;">
         <img src="logo.png" alt="BodyV Logo" style="width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(22,163,74,0.25));">
       </div>
-      <h1 style="font-size: 1.5rem; font-weight: 800; color: #0f172a;">BodyV Record</h1>
+      <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--text-main);">BodyV Record</h1>
     </div>
 
     <div class="card">
@@ -502,6 +576,7 @@
       <!-- TAB 4: CLIENT DETAIL -->
       <section id="sectionClientDetail" class="tab-section" style="display: none;">
         <div class="card" id="clientProfileCard"></div>
+        <div id="clientProgressHero"></div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
           <h3 style="font-size: 1.05rem; font-weight: 700;">📅 ประวัติบันทึกร่างกาย</h3>
           <button class="btn btn-primary btn-sm" onclick="navigateToNewRecordForCurrentClient()">+ บันทึกรอบใหม่</button>
@@ -693,11 +768,17 @@
         <button class="modal-close" onclick="closeModal('modalProfile')">✕</button>
       </div>
       <div style="text-align: center; padding: 12px 0 20px;">
-        <div style="width: 64px; height: 64px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">
           <span id="profileAvatarText">U</span>
         </div>
         <h4 id="profileFullNameText" style="font-size: 1.15rem; font-weight: 700;">--</h4>
         <p id="profileUsernameText" style="font-size: 0.85rem; color: var(--text-muted);">@--</p>
+      </div>
+      <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">รูปแบบการแสดงผล</div>
+      <div class="theme-switch" role="group" aria-label="รูปแบบการแสดงผล">
+        <button type="button" data-theme-opt="light" onclick="setThemePref('light')">☀️ สว่าง</button>
+        <button type="button" data-theme-opt="dark" onclick="setThemePref('dark')">🌙 มืด</button>
+        <button type="button" data-theme-opt="auto" onclick="setThemePref('auto')">📱 อัตโนมัติ</button>
       </div>
       <div class="card" style="background: var(--bg-muted); margin-bottom: 16px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.6;">
         <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">☁️ Google Drive & Sheets Integration</div>
@@ -929,7 +1010,7 @@
             ${u.role === "leader" ? ` • ดูแล ${u.assigned_ids.length} คน` : ""}
           </div>`;
         if (u.role === "admin") {
-          return `<div style="padding:10px 0; border-bottom:1px solid #e2e8f0;">${head}
+          return `<div style="padding:10px 0; border-bottom:1px solid var(--border);">${head}
             <div style="margin-top:6px;"><button type="button" class="btn btn-secondary btn-sm" onclick="handleResetPassword(${u.id})">🔑 เปลี่ยนรหัสผ่าน</button></div></div>`;
         }
         const roleSel = `<select class="form-control" style="width:auto; padding:4px 8px; font-size:0.8rem;" onchange="adminSetRole(${u.id}, this.value, this)">
@@ -940,13 +1021,13 @@
             ${managers.filter(m => m.id !== u.id).map(m => `<option value="${m.id}" ${u.manager_id === m.id ? "selected" : ""}>${escapeHtml(m.name)} (${escapeHtml(m.member_code)})</option>`).join("")}
           </select>` : "";
         const assignBtn = u.role === "leader" ? `<button type="button" class="btn btn-secondary btn-sm" onclick="toggleAssign(${u.id})">👥 มอบหมาย</button>` : "";
-        const assignBox = u.role === "leader" ? `<div id="assignBox${u.id}" style="display:none; margin-top:8px; padding:8px; background:#f8fafc; border-radius:8px;">
+        const assignBox = u.role === "leader" ? `<div id="assignBox${u.id}" style="display:none; margin-top:8px; padding:8px; background:var(--bg-muted); border-radius:8px;">
             <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">เลือก ABO (ดูข้อมูลได้) และ Leader (จัดการข้อมูลได้) ที่ให้ ${escapeHtml(u.name)} ดูแล</div>
             ${managers.filter(m => m.id !== u.id).map(m => `<label style="display:flex; gap:6px; align-items:center; padding:3px 0;">
               <input type="checkbox" value="${m.id}" ${u.assigned_ids.includes(m.id) ? "checked" : ""}> ${escapeHtml(m.name)} (${escapeHtml(m.member_code)}) - ${escapeHtml(m.role_label)}</label>`).join("") || "ยังไม่มี ABO / Leader คนอื่น"}
             <button type="button" class="btn btn-primary btn-sm" style="margin-top:6px;" onclick="saveAssign(${u.id})">💾 บันทึกการมอบหมาย</button>
           </div>` : "";
-        return `<div style="padding:10px 0; border-bottom:1px solid #e2e8f0;">${head}
+        return `<div style="padding:10px 0; border-bottom:1px solid var(--border);">${head}
           <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px;">
             ${roleSel}${mgrSel}${assignBtn}
             <button type="button" class="btn btn-secondary btn-sm" onclick="handleResetPassword(${u.id})">🔑 รีเซ็ตรหัส</button>
@@ -1206,6 +1287,7 @@
 
         renderClientProfileHeader(res.client);
         renderClientRecordsTimeline(res.records);
+        renderProgressHero(res.records);
       } catch (err) {
         showToast(err.message, "error");
       }
@@ -1261,7 +1343,7 @@
               </div>
             </div>
             <div style="text-align:right;">
-              ${pCount > 0 ? `<span class="history-photos-count">📸 ${pCount} รูป</span>` : '<span style="font-size:0.75rem; color:#94a3b8;">ไม่มีรูป</span>'}
+              ${pCount > 0 ? `<span class="history-photos-count">📸 ${pCount} รูป</span>` : '<span style="font-size:0.75rem; color:var(--text-muted);">ไม่มีรูป</span>'}
               <div style="font-size:0.75rem; color:var(--primary); font-weight:600; margin-top:4px;">ดูรายละเอียด →</div>
             </div>
           </div>
@@ -1532,8 +1614,8 @@
       const uA = record_a[key];
       const uB = record_b[key];
 
-      document.getElementById("wrapPhotoA").innerHTML = uA ? photoImg(uA) : `<div style="color:#64748b; font-size:0.75rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปใน Drive</div>`;
-      document.getElementById("wrapPhotoB").innerHTML = uB ? photoImg(uB) : `<div style="color:#64748b; font-size:0.75rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปใน Drive</div>`;
+      document.getElementById("wrapPhotoA").innerHTML = uA ? photoImg(uA) : `<div style="color:var(--text-muted); font-size:0.75rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปใน Drive</div>`;
+      document.getElementById("wrapPhotoB").innerHTML = uB ? photoImg(uB) : `<div style="color:var(--text-muted); font-size:0.75rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปใน Drive</div>`;
 
       hydratePhotos(document.getElementById("wrapPhotoA"));
       hydratePhotos(document.getElementById("wrapPhotoB"));
@@ -1578,6 +1660,52 @@
       window.addEventListener("touchmove", e => { if (dragging) setPos(e.touches[0].clientX); }, { passive: true });
     }
 
+    // ===== การ์ดสรุปน้ำหนัก =====
+    function renderProgressHero(records) {
+      const box = document.getElementById("clientProgressHero");
+      if (!box) return;
+      const rs = (records || []).filter(r => Number(r.weight) > 0).slice().sort((a, b) => String(a.record_date).localeCompare(String(b.record_date)));
+      if (!rs.length) { box.innerHTML = ""; return; }
+      const first = rs[0], last = rs[rs.length - 1];
+      const diff = Math.round((last.weight - first.weight) * 10) / 10;
+      const diffText = diff === 0 ? "คงที่" : (diff < 0 ? "−" : "+") + Math.abs(diff).toFixed(1) + " กก.";
+      const ws = rs.map(r => Number(r.weight)), mn = Math.min(...ws), mx = Math.max(...ws), W = 300, H = 64;
+      const xy = rs.map((r, i) => [rs.length === 1 ? W / 2 : 6 + i * (W - 12) / (rs.length - 1), mx === mn ? H / 2 : 6 + (mx - r.weight) * (H - 12) / (mx - mn)]);
+      const pts = xy.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+      const lp = xy[xy.length - 1];
+      box.innerHTML = `
+        <div class="progress-hero">
+          <div class="progress-hero-top">
+            <div>
+              <div class="progress-hero-label">น้ำหนักล่าสุด · ${escapeHtml(last.record_date)}</div>
+              <div class="progress-hero-value">${last.weight} <small>กก.</small></div>
+            </div>
+            ${rs.length > 1 ? `<span class="progress-hero-pill">${diffText}</span>` : ""}
+          </div>
+          ${rs.length > 1 ? `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="น้ำหนักจาก ${first.weight} เป็น ${last.weight} กิโลกรัม ใน ${rs.length} ครั้งที่บันทึก">
+            <polyline points="${pts}" fill="none" stroke="var(--hero-line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <circle cx="${lp[0].toFixed(1)}" cy="${lp[1].toFixed(1)}" r="5" fill="var(--hero-fg)"/>
+          </svg>` : ""}
+          <div class="progress-hero-label">${rs.length > 1 ? `เริ่มต้น ${first.weight} กก. · ${escapeHtml(first.record_date)} · บันทึก ${rs.length} ครั้ง` : "บันทึกครั้งแรก"}</div>
+        </div>`;
+    }
+
+    // ===== โหมดสว่าง / มืด =====
+    function getThemePref() { try { return localStorage.getItem("bodyv_theme") || "auto"; } catch (e) { return "auto"; } }
+    function applyTheme() {
+      const pref = getThemePref();
+      const dark = pref === "dark" || (pref === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.querySelectorAll("[data-theme-opt]").forEach(b => {
+        const on = b.dataset.themeOpt === pref;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function setThemePref(pref) { try { localStorage.setItem("bodyv_theme", pref); } catch (e) {} applyTheme(); }
+    try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) {}
+    applyTheme();
+
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function openProfileModal() {
@@ -1598,12 +1726,12 @@
           <div class="stat-card"><div class="stat-card-title">% กล้ามเนื้อ</div><div class="stat-card-after">${r.muscle_percent ? r.muscle_percent + '%' : '--'}</div></div>
           <div class="stat-card"><div class="stat-card-title">Visceral Fat</div><div class="stat-card-after">${r.visceral_fat != null ? r.visceral_fat : '--'}</div></div>
         </div>
-        ${r.notes ? `<div style="background:#f8fafc; padding:10px; border-radius:8px; font-size:0.85rem; margin-bottom:14px;"><b>บันทึก:</b> ${escapeHtml(r.notes)}</div>` : ''}
+        ${r.notes ? `<div style="background:var(--bg-muted); padding:10px; border-radius:8px; font-size:0.85rem; margin-bottom:14px;"><b>บันทึก:</b> ${escapeHtml(r.notes)}</div>` : ''}
         <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:8px;">รูปถ่ายใน Google Drive</h4>
         <div class="photo-grid" style="margin-bottom:16px;">
-          <div class="compare-photo-img-wrap">${r.photo_front ? photoImg(r.photo_front) : '<div style="color:#64748b; font-size:0.7rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปหน้า</div>'}</div>
-          <div class="compare-photo-img-wrap">${r.photo_side_left ? photoImg(r.photo_side_left) : '<div style="color:#64748b; font-size:0.7rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปซ้าย</div>'}</div>
-          <div class="compare-photo-img-wrap">${r.photo_side_right ? photoImg(r.photo_side_right) : '<div style="color:#64748b; font-size:0.7rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปขวา</div>'}</div>
+          <div class="compare-photo-img-wrap">${r.photo_front ? photoImg(r.photo_front) : '<div style="color:var(--text-muted); font-size:0.7rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปหน้า</div>'}</div>
+          <div class="compare-photo-img-wrap">${r.photo_side_left ? photoImg(r.photo_side_left) : '<div style="color:var(--text-muted); font-size:0.7rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปซ้าย</div>'}</div>
+          <div class="compare-photo-img-wrap">${r.photo_side_right ? photoImg(r.photo_side_right) : '<div style="color:var(--text-muted); font-size:0.7rem; display:flex; align-items:center; justify-content:center; height:100%;">ไม่มีรูปขวา</div>'}</div>
         </div>
 
         ${state.selectedClient && state.selectedClient.can_edit ? `<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;">
